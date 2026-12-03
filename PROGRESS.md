@@ -1,16 +1,16 @@
 # Progress
 
-Task: none
+Task: agent-text audit, `docs/agent-text-audit.md`
 
-Outputs: none
+Outputs: guardrail tests on this branch; ablation scorecard left blank
 
-Completed: no active task
+Completed: the prune rule in commit `7309e10` was not applied
 
-Decisions: confirmed decisions for the active task are recorded in this file; the brief for that task is `tasks/current.md`
+Decisions: nine replicates ran on the pre-registered commits, and a separate judge graded blinded diffs. Every replicate report quoted the full `AGENTS.md`, including the six checkouts that do not contain that text. Scores stay blank. No instruction file was deleted by the rule.
 
-Open issues: none
+Open issues: a prompt-isolated rerun was not possible from this session without opening another pull request
 
-Next action: Copy `tasks/TEMPLATE.md` to `tasks/current.md`, fill every section, then start a new Cursor Agent session with Claude Opus 5.5 at medium effort and invoke the `long-task` skill.
+Next action: none on this audit. Do not fill the blank scorecard from the discarded probe.
 
 ## Resume prompt
 

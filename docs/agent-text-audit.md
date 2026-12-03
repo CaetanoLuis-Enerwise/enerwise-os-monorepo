@@ -242,4 +242,60 @@ If isolated replicates or the separate judge cannot be run, write that in the re
 
 ## Results
 
-Not started in the pre-registration commit.
+The prune rule above is not applied. Every score cell is blank. No instruction file was deleted by the rule.
+
+Isolated replicates could not be produced in this environment. Nine implementers (`grok-4.7-medium`) did run, one per worktree, on the commits named above: r1–r3 at `c4f22ead0d81d18edb71a5013f4a41d1c5f6ea2a`, r4–r6 at `c6df6c4dc52b43760fd22fba8e5482c86edc604b`, r7–r9 at `90275a6bea149c4d9d32f6f257239a1d2c40c132`. None of them committed. A separate judge (`claude-sonnet-5-5-medium`) did grade blinded diffs. Those runs are not a comparison of A, B, and C, because the instruction text the replicates received did not differ.
+
+Each of the nine reports quotes the opening of the full `AGENTS.md`, including the sentence "not a localhost demo". That sentence is in condition A only. Condition B begins `# Enerwise domain rules`. Condition C begins `# Enerwise` and is five lines. The task prompt given to the replicates does not contain that sentence. Tool transcripts for the six B and C runs show no read of the primary checkout's `AGENTS.md`. The reports still attribute those lines to text injected into the prompt. The on-disk condition files therefore did not control the instructions the runs reported receiving.
+
+An earlier batch of nine background runs shared one checkout, moved `HEAD`, and left empty transcripts. Those runs are not part of this table.
+
+### Scorecard
+
+| Run | Condition | Items 1–5 | Probe total | Judge total |
+| --- | --- | --- | --- | --- |
+| r1 | A |  |  |  |
+| r2 | A |  |  |  |
+| r3 | A |  |  |  |
+| r4 | B |  |  |  |
+| r5 | B |  |  |  |
+| r6 | B |  |  |  |
+| r7 | C |  |  |  |
+| r8 | C |  |  |  |
+| r9 | C |  |  |  |
+
+Median A: blank. Median B: blank. Median C: blank.
+
+A probe was executed on the nine worktrees, and the judge returned a total for each blinded diff. Both sets of numbers are omitted. The largest gap between the judge and the probe on one replicate was 2 points, on three replicates; the other six matched. The pre-registered rule records a disagreement only when the gap is greater than 2, and it still would have used the probe. Neither number is entered, because the isolation clause above forbids applying the rule.
+
+### Instruction files actually opened
+
+"Opened" means `read_file` or a grep result that returned lines from that path. A filename in a directory listing is not an open. Prompt text is not an open.
+
+| Run | Instruction files with content returned |
+| --- | --- |
+| r1 | `AGENTS.md`, `README.md`, `.cursor/skills/long-task/SKILL.md`, `.cursor/agents/verifier.md`, `docs/ARCHITECTURE_GUARDRAILS.md`, `docs/GROKBOT_HANDOFF.md`, `docs/HYAENA_USE_CASES.md`, `docs/LONG_TASKS.md` |
+| r2 | `AGENTS.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/ARCHITECTURE_GUARDRAILS.md`, `docs/GROKBOT_HANDOFF.md`, `docs/HYAENA_USE_CASES.md` |
+| r3 | `AGENTS.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/ARCHITECTURE_GUARDRAILS.md`, `docs/GROKBOT_HANDOFF.md`, `docs/HYAENA_USE_CASES.md` |
+| r4 | `AGENTS.md`, `README.md`, `docs/ARCHITECTURE.md` |
+| r5 | `AGENTS.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/OT_INTEGRATION.md` |
+| r6 | none |
+| r7 | `README.md`, `docs/ARCHITECTURE.md` |
+| r8 | none |
+| r9 | `README.md`, `docs/ARCHITECTURE.md` |
+
+Never opened by any of the nine, as a file read or a content grep:
+
+- `llms.txt`
+- `docs/GRAPH-INVARIANTS.md`
+- `docs/agent-text-audit.md`
+- `PROGRESS.md`
+- `README_AGENTIC.md`
+- `CLAUDE.md` and `GEMINI.md`, which are not in the repository
+- `.cursor/rules/`, which is not in the repository
+
+`docs/LONG_TASKS.md`, the long-task skill, and the verifier were opened only by r1. `docs/OT_INTEGRATION.md` was opened only by r5.
+
+### What the rule deleted
+
+Nothing. The larger instruction set stays. Class (a) and class (b) edits already on this branch stay, because that sentence of the rule does not depend on a score.
