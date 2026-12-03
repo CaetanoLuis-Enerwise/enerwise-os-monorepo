@@ -123,5 +123,5 @@ Customer:
 - electrical installation work;
 - hardware warranties;
 - market participation or balancing services unless separately scoped;
-- guaranteed savings before customer-specific measurement;
+- no guaranteed savings before customer-specific measurement;
 - closed-loop control before written technical and safety approval.

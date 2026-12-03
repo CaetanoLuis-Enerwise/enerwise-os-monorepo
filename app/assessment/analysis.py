@@ -274,7 +274,7 @@ def _assumptions(
             if access_applied
             else "No voltage or cycle was supplied, so ERSE access tariffs were not applied."
         ),
-        "Supplier margin, losses, IVA, IEC, CAV and the DGEG fee are added only when that input is supplied. A missing input is left out. It is not filled with zero or with a reference rate.",
+        "Supplier margin, losses and the DGEG fee are added only when that input is supplied. A missing input is left out. It is not filled with zero or with a reference rate.",
         "The same-day shift that includes access uses each hour's volume-weighted access price plus OMIE. Contracted power and peak power stay outside that shift, so the shift does not claim a peak-power reduction.",
         "The same-day shift moves energy only inside one Europe/Lisbon calendar day, and only among complete hours (four priced 15-minute rows).",
         "The theoretical upper bound moves every complete-hour kWh onto that day's cheapest complete hour. It is not an achievable saving and can raise demand.",
