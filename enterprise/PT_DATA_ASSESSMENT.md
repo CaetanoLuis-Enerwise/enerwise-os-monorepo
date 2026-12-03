@@ -57,7 +57,7 @@ O CSV de carga é de 15 minutos (`timestamp` e `load_kw` ou `load_kwh`). O fiche
 
 ## Não entrega
 
-Setpoint físico. Adapter de inversor/BMS em hardware. SLA de produção. Demo Streamlit. ML a comandar bateria. Savings garantidos.
+Setpoint físico. Adapter de inversor/BMS em hardware. SLA de produção. Demo Streamlit. ML a comandar bateria. Sem savings garantidos.
 
 ## Go / no-go para o piloto shadow
 
@@ -68,7 +68,7 @@ Setpoint físico. Adapter de inversor/BMS em hardware. SLA de produção. Demo S
 3. Contactos nomeados (técnico, ciber, comercial) e acesso lícito.
 4. O cliente aceita só recomendações auditadas. Zero comando físico nesta fase.
 
-**No-go** se: dados irrecuperáveis; tarifa irreproduzível; pool de valor abaixo do floor; exigência de controlo físico ou de savings garantidos nesta fase; OT sem dono.
+**No-go** se: dados irrecuperáveis; tarifa irreproduzível; pool de valor abaixo do floor; exigência de controlo físico nesta fase; exigência de savings garantidos, que este piloto não oferece; OT sem dono.
 
 ## Depois do go
 

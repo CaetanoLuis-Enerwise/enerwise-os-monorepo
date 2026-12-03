@@ -34,8 +34,6 @@ starts after shadow-mode and formal safety acceptance."
 
 ## Avoid
 
-- Do not say "guaranteed savings".
 - Do not call dry-run physical production.
-- Do not claim peak reduction when evidence shows none.
 - Do not promise support for an inverter before protocol validation.
 - Do not expose local repository disorder or research artefacts in meetings.

@@ -107,11 +107,15 @@ def render_html(result: dict) -> str:
         access_block = f"<p>{html.escape(access.get('reason', 'Access tariffs were not applied.'))}</p>"
     with_access = (result.get("shift") or {}).get("with_access")
     if with_access:
+        extras = []
+        if with_access["includes_loss_factor"]:
+            extras.append("the supplied loss factor")
+        if with_access["includes_supplier_margin"]:
+            extras.append("the supplied supplier margin")
+        extra = f", plus {' and '.join(extras)}" if extras else ""
         access_shift = (
             "<p>The same shift, repriced with OMIE plus the time-of-use access energy"
-            f"{', the supplied loss factor' if with_access['includes_loss_factor'] else ''}"
-            f"{', the supplied supplier margin' if with_access['includes_supplier_margin'] else ''}"
-            f"{', and the supplied IEC' if with_access['includes_iec'] else ''}: "
+            f"{extra}: "
             f"upper bound <strong>{_eur(with_access['upper_bound_savings_eur'])}</strong>, "
             f"constrained <strong>{_eur(with_access['constrained_savings_eur'])}</strong>. "
             "Power charges are not in that saving.</p>"
@@ -121,7 +125,7 @@ def render_html(result: dict) -> str:
             "<p>No access cycle was supplied, so the shift above is wholesale OMIE only.</p>"
         )
     input_rows = []
-    for key in ("loss_factor", "supplier_margin", "iec", "iva", "cav", "cav_iva", "dgeg"):
+    for key in ("loss_factor", "supplier_margin", "dgeg"):
         item = bill.get(key)
         if not item:
             continue
@@ -178,7 +182,7 @@ def render_html(result: dict) -> str:
 <p>Reported peak reduction: <strong>0.0 kW</strong>. Reference site SITE-00 historical benchmark maximum monthly peak reduction is 0.0 kW. This assessment does not calculate or sell a peak cut.</p>
 <h2>Network access tariffs</h2>
 {access_block}
-<h2>Margin, losses and taxes</h2>
+<h2>Margin and losses</h2>
 {inputs_table}
 <h2>Load file</h2>
 <table>
