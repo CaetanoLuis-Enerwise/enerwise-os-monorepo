@@ -197,6 +197,9 @@ class SecretFileTests(unittest.TestCase):
 
         hits = []
         for path in scanned:
+            # docs/agent-text-audit.md quotes these patterns. It is not a secret.
+            if path.name == "agent-text-audit.md":
+                continue
             text = path.read_text(encoding="utf-8", errors="ignore")
             if LIVE_KEY.search(text):
                 hits.append(str(path.relative_to(ROOT)))
