@@ -42,6 +42,7 @@ These rules are mandatory for AI agents and contributors working in this repo.
 ## Repository Map
 
 - Durable specs live in `docs/`. Start with `docs/ARCHITECTURE.md`, `docs/ARCHITECTURE_GUARDRAILS.md`, `docs/OT_INTEGRATION.md`, and `docs/GRAPH-INVARIANTS.md`. Enterprise evidence and commercial material live in `enterprise/`.
+- Judgment-only skills live in `.agents/skills/`. Mechanical checks live in `tests/` and `scripts/ci_verify.py`.
 - The active task brief is `tasks/current.md`, copied from `tasks/TEMPLATE.md` for that task. Task-specific deadlines and open questions stay in the brief or in `PROGRESS.md`, not in this file.
 - Implementation goes in the package that owns the behavior: `app/ml`, `app/energy`, `app/market`, `app/operations`, `agentic_loops`, and `tests/`. Presentation-only changes go in `personal-power-flow` when that submodule is checked out. Research outputs stay in their existing `Resultados*` and `Resultsfromcode` directories.
 - The session handoff is `PROGRESS.md` at the repository root. Confirmed decisions and the single next action go there. Update it after each meaningful stage.
@@ -58,6 +59,7 @@ These rules are mandatory for AI agents and contributors working in this repo.
 
 A task is done only when every acceptance check in `tasks/current.md` has been observed and the repository checks below have passed.
 
+- Fail-closed gate, from the repository root: `PYTHONUTF8=1 python scripts/ci_verify.py`
 - Tests, from the repository root: `PYTHONUTF8=1 python -m unittest discover -s tests -v`
 - Frontend build, only when the change touches `personal-power-flow` and `personal-power-flow/package.json` is present: `npm run build` in `personal-power-flow`
 - This repository has no lint command. A missing linter is not a failure, and a newly invented lint invocation is not proof of done.

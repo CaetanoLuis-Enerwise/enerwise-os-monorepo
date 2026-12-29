@@ -1,16 +1,16 @@
 # Progress
 
-Task: agent-text audit, `docs/agent-text-audit.md`
+Task: Shift Left judgment skills and fail-closed CI gate
 
-Outputs: guardrail tests on this branch; ablation scorecard left blank
+Outputs: `.agents/skills/`, `scripts/ci_verify.py`, `.github/workflows/tests.yml`, invariant tests
 
-Completed: the prune rule in commit `7309e10` was not applied
+Completed: `PYTHONUTF8=1 python scripts/ci_verify.py` exited 0 (`Ran 63 tests`, `OK`). `PYTHONUTF8=1 python -m unittest discover -s tests -v` exited 0 (`Ran 63 tests`, `OK`).
 
-Decisions: nine replicates ran on the pre-registered commits, and a separate judge graded blinded diffs. Every replicate report quoted the full `AGENTS.md`, including the six checkouts that do not contain that text. Scores stay blank. No instruction file was deleted by the rule.
+Decisions: keep the existing `unittest` job name; do not add ruff or mypy; do not delete or move existing files
 
-Open issues: a prompt-isolated rerun was not possible from this session without opening another pull request
+Open issues: frontend submodule is not checked out, so `npm run build` is unresolved for this backend-only change
 
-Next action: none on this audit. Do not fill the blank scorecard from the discarded probe.
+Next action: open the pull request without merging
 
 ## Resume prompt
 

@@ -64,7 +64,16 @@ ENV_NAME = re.compile(r"(^|/)\.env($|\.)")
 ENV_ALLOW = {".env.example", ".env.local.template"}
 
 TEXT_SUFFIXES = {".py", ".md", ".json", ".yml", ".yaml", ".toml", ".txt", ".html"}
-SCAN_ROOTS = ("app", "agentic_loops", "tests", "enterprise", "docs", ".github")
+SCAN_ROOTS = (
+    "app",
+    "agentic_loops",
+    "tests",
+    "enterprise",
+    "docs",
+    ".github",
+    ".agents",
+    "scripts",
+)
 SCAN_ROOT_FILES = {
     "AGENTS.md",
     "README.md",
